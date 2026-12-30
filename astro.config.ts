@@ -1,11 +1,10 @@
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
-import vercel from "@astrojs/vercel";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  output: "server",
-  adapter: vercel(),
+  output: "static",
+  srcDir: "./src/demo",
   integrations: [react()],
   vite: {
     // Astro check/sync/build optimize production React. Sharing those files with

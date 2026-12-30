@@ -1,0 +1,105 @@
+---
+import "@/styles/public-certificates.css";
+import CourseShell from "@/components/public-courses/CourseShell.astro";
+import { demoCredentialCode } from "@/demo/data";
+---
+
+<CourseShell
+  title="Verificar certificado · SkillBase Demo"
+  description="Simulación local de verificación de una credencial ficticia."
+  noindex
+>
+  <article
+    data-public-verification
+    class="flex min-w-0 flex-col gap-8 py-9 sm:py-12"
+  >
+    <header>
+      <h1 class="text-3xl font-semibold">Verificar certificado</h1>
+      <p class="mt-3 leading-7 text-muted-foreground">
+        Prueba la consulta con un código ficticio. Esta versión no puede
+        verificar certificados oficiales.
+      </p>
+    </header>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <section class="verification-code">
+        <h2 class="text-xl font-semibold">Consulta por código</h2>
+        <form id="demo-verification" class="grid gap-3">
+          <label class="text-sm font-medium" for="demo-code">
+            Código del certificado de ejemplo
+          </label>
+          <input
+            id="demo-code"
+            autocomplete="off"
+            class="rounded-md border bg-background p-3"
+            required
+            maxlength="64"
+          />
+          <button class="demo-button" type="submit">
+            Verificar
+          </button>
+        </form>
+        <button
+          id="example-code"
+          type="button"
+          class="text-left text-sm text-primary underline"
+          data-code={demoCredentialCode}
+        >
+          Usar código de ejemplo: {demoCredentialCode}
+        </button>
+      </section>
+      <section
+        class="rounded-xl border bg-card p-6"
+        aria-label="Resultado de verificación"
+        aria-live="polite"
+      >
+        <p id="demo-verification-title" class="text-lg font-semibold">
+          Sin consulta
+        </p>
+        <div id="demo-verification-record" hidden class="mt-4 space-y-2">
+          <h2 class="text-xl font-semibold">Estudiante de ejemplo</h2>
+          <p>Curso: Análisis de datos con Python</p>
+          <p>Duración: 20 horas</p>
+          <p class="font-semibold text-muted-foreground">
+            Demostración sin validez oficial
+          </p>
+        </div>
+        <p
+          id="demo-verification-message"
+          class="mt-3 text-sm text-muted-foreground"
+        >
+          Introduce un código de ejemplo para probar el flujo.
+        </p>
+      </section>
+    </div>
+  </article>
+</CourseShell>
+<script>
+  import { demoCredentialCode } from "@/demo/data";
+  const form = document.querySelector<HTMLFormElement>("#demo-verification");
+  const input = document.querySelector<HTMLInputElement>("#demo-code");
+  const title = document.querySelector<HTMLElement>("#demo-verification-title");
+  const record = document.querySelector<HTMLElement>(
+    "#demo-verification-record",
+  );
+  const message = document.querySelector<HTMLElement>(
+    "#demo-verification-message",
+  );
+  document.querySelector("#example-code")?.addEventListener("click", () => {
+    if (input) {
+      input.value = demoCredentialCode;
+      input.focus();
+    }
+  });
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!input || !title || !record || !message) return;
+    const match = input.value.trim().toUpperCase() === demoCredentialCode;
+    title.textContent = match
+      ? "Credencial de ejemplo encontrada"
+      : "Código de ejemplo no encontrado";
+    record.hidden = !match;
+    message.textContent = match
+      ? "Resultado simulado. No acredita una certificación real."
+      : "Usa el código de demostración para ver un resultado.";
+  });
+</script>

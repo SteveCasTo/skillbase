@@ -5,7 +5,6 @@ import {
   levelLabels,
   availabilityLabels,
 } from "@/components/landing/course-presentation";
-import { publicArtworkUrl } from "@/server/courses/artwork";
 import CourseArtworkFallback from "./CourseArtworkFallback.astro";
 
 interface Props {
@@ -14,10 +13,6 @@ interface Props {
   revealDelay?: number;
 }
 const { course, prominent = false, revealDelay = 0 } = Astro.props;
-const artworkUrl = publicArtworkUrl(
-  course.artwork,
-  import.meta.env.PUBLIC_SUPABASE_URL,
-);
 ---
 
 <article
@@ -28,25 +23,8 @@ const artworkUrl = publicArtworkUrl(
     href={`/cursos/${encodeURIComponent(course.slug)}`}
     aria-label={`Ver curso: ${course.name}`}
   >
-    <div
-      class:list={[
-        "poster-art",
-        { "has-photo": artworkUrl, "has-fallback": !artworkUrl },
-      ]}
-      aria-hidden="true"
-    >
-      {artworkUrl ? (
-        <img
-          src={artworkUrl}
-          alt=""
-          width="1200"
-          height="750"
-          loading="lazy"
-          decoding="async"
-        />
-      ) : (
-        <CourseArtworkFallback name={course.name} />
-      )}
+    <div class:list={["poster-art", "has-photo"]} aria-hidden="true">
+      <CourseArtworkFallback name={course.name} />
     </div>
     <div class="poster-copy">
       <p class="course-status">

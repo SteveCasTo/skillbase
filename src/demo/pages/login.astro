@@ -1,0 +1,42 @@
+---
+import CourseShell from "@/components/public-courses/CourseShell.astro";
+---
+
+<CourseShell
+  title="Explorar SkillBase"
+  description="Acceso de demostración sin cuenta ni contraseña."
+  noindex
+>
+  <section class="mx-auto max-w-3xl py-12 sm:py-20">
+    <p class="text-sm font-semibold text-primary">SKILLBASE · DEMOSTRACIÓN</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight">
+      Explora el sistema.
+    </h1>
+    <p class="mt-4 text-muted-foreground leading-7">
+      Elige una vista para probar las funciones con datos de ejemplo. No
+      necesitas iniciar sesión.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <a
+        class="rounded-xl border bg-card p-6 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        href="/app/?role=admin"
+      >
+        <strong class="text-xl">Administración</strong>
+        <p class="mt-3 text-muted-foreground">
+          Cursos, preinscripciones, grupos y certificados.
+        </p>
+        <span class="mt-5 block font-medium">Explorar →</span>
+      </a>
+      <a
+        class="rounded-xl border bg-card p-6 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        href="/app/?role=instructor"
+      >
+        <strong class="text-xl">Instructor</strong>
+        <p class="mt-3 text-muted-foreground">
+          Asistencia, evaluaciones y seguimiento académico.
+        </p>
+        <span class="mt-5 block font-medium">Explorar →</span>
+      </a>
+    </div>
+  </section>
+</CourseShell>
