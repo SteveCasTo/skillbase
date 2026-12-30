@@ -15,8 +15,11 @@ for (const viewport of [
         external.push(r.url());
     });
     await page.goto("/");
+    await expect(page.locator(".demo-disclosure")).toHaveCount(0);
     await expect(
-      page.getByText("Demo de portafolio", { exact: true }),
+      page.getByText("Contenido de ejemplo. No se realizan trámites reales.", {
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(
       page.getByRole("link", {
