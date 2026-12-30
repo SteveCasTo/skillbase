@@ -15,6 +15,9 @@ for (const viewport of [
         external.push(r.url());
     });
     await page.goto("/");
+    await expect(
+      page.getByRole("link", { name: "Acceso del equipo" }),
+    ).toHaveCount(0);
     await expect(page.locator(".demo-disclosure")).toHaveCount(0);
     await expect(
       page.getByText("Contenido de ejemplo. No se realizan trámites reales.", {
@@ -27,6 +30,9 @@ for (const viewport of [
       }),
     ).toBeVisible();
     await page.goto("/cursos/");
+    await expect(
+      page.getByRole("link", { name: "Acceso del equipo" }),
+    ).toHaveCount(0);
     await expect(
       page.getByRole("link", {
         name: "Ver curso: Análisis de datos con Python",
@@ -48,6 +54,9 @@ for (const viewport of [
       page.getByText("Registro de ejemplo creado.", { exact: false }),
     ).toBeVisible();
     await page.goto("/certificados/verificar/");
+    await expect(
+      page.getByRole("link", { name: "Acceso del equipo" }),
+    ).toHaveCount(0);
     await page
       .getByRole("button", { name: "Usar código de ejemplo:", exact: false })
       .click();
