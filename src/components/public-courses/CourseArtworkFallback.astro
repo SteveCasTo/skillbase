@@ -1,21 +1,173 @@
 ---
-import "./course-artwork-fallback.css";
-
 interface Props {
   name: string;
 }
-
 const { name } = Astro.props;
-const initials = name
-  .split(/\s+/)
-  .filter((word) => word.length > 2)
-  .slice(0, 2)
-  .map((word) => word[0]?.toLocaleUpperCase("es-BO") ?? "")
-  .join("");
+const normalized = name.toLowerCase();
+const theme =
+  normalized.includes("python") || normalized.includes("análisis de datos")
+    ? "data"
+    : normalized.includes("linux") || normalized.includes("redes")
+      ? "network"
+      : normalized.includes("postgres") || normalized.includes("bases de datos")
+        ? "database"
+        : normalized.includes("interfaces")
+          ? "design"
+          : normalized.includes("javascript") || normalized.includes("web")
+            ? "web"
+            : "security";
+const palettes = {
+  data: ["#102f37", "#cce7d5", "#f4b75b"],
+  network: ["#132c45", "#c6dcef", "#e1bc8d"],
+  database: ["#342d49", "#e2d7f2", "#c1dd97"],
+  design: ["#493d32", "#f8e2c5", "#e58d73"],
+  web: ["#183b35", "#cce9e2", "#f4d77d"],
+  security: ["#303e48", "#dbe9ee", "#b6db93"],
+} as const;
+const [ink, paper, accent] = palettes[theme];
 ---
 
-<div class="course-artwork-fallback" aria-hidden="true">
-  <span class="fallback-rule" />
-  <strong>{initials || "CA"}</strong>
-  <span class="fallback-caption">Cota Activa · curso</span>
-</div>
+<svg
+  class="demo-course-art"
+  viewBox="0 0 720 480"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMid slice"
+  style={`--ink:${ink};--paper:${paper};--accent:${accent}`}
+>
+  <rect width="720" height="480" fill={paper} />
+  <g fill="none" stroke={ink} stroke-opacity=".12" stroke-width="1">
+    {Array.from({ length: 16 }, (_, i) => (
+      <path d={`M${i * 48} 0v480`} />
+    ))}
+    {Array.from({ length: 11 }, (_, i) => (
+      <path d={`M0 ${i * 48}h720`} />
+    ))}
+  </g>
+  <circle cx="566" cy="116" r="166" fill={accent} opacity=".6" />
+  <circle cx="146" cy="396" r="105" fill={ink} opacity=".07" />
+  <g
+    transform="translate(130 91)"
+    stroke={ink}
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <rect
+      x="9"
+      y="16"
+      width="445"
+      height="292"
+      rx="16"
+      fill={ink}
+      opacity=".18"
+      stroke="none"
+    />
+    <rect width="445" height="292" rx="16" fill="#f7f6ee" />
+    <path d="M0 48h445" />
+    <circle cx="23" cy="25" r="4" fill={accent} />
+    <circle cx="40" cy="25" r="4" fill={paper} />
+    <circle cx="57" cy="25" r="4" fill={ink} />
+    {theme === "data" ? (
+      <g fill="none">
+        <path d="M45 240V87M45 240h352" />
+        <path d="M60 197l61-34 58 19 70-84 70 31 64-51" stroke-width="6" />
+        <g fill={accent}>
+          {[
+            [60, 197],
+            [121, 163],
+            [179, 182],
+            [249, 98],
+            [319, 129],
+            [383, 78],
+          ].map(([x, y]) => (
+            <circle cx={x} cy={y} r="8" />
+          ))}
+        </g>
+        <path
+          d="M72 225v-12m30 12v-23m30 23v-40m30 40v-28m30 28v-48m30 48v-59m30 59v-37m30 37v-66m30 66v-49m30 49v-79"
+          opacity=".45"
+          stroke-width="10"
+        />
+      </g>
+    ) : theme === "network" ? (
+      <g fill={paper}>
+        <path
+          d="M222 122v41m-136 40v-40h272v40m-136-40v40"
+          fill="none"
+          stroke-width="5"
+        />
+        <rect x="169" y="72" width="106" height="52" rx="8" fill={accent} />
+        {[38, 169, 300].map((x) => (
+          <g>
+            <rect x={x} y="203" width="106" height="52" rx="8" />
+            <path d={`M${x + 20} 225h66m-66 12h45`} />
+          </g>
+        ))}
+      </g>
+    ) : theme === "database" ? (
+      <g fill={paper}>
+        <path
+          d="M155 116h58v92h64m-122-38h58"
+          fill="none"
+          stroke-width="4"
+          stroke-dasharray="7 7"
+        />
+        <rect x="37" y="86" width="119" height="143" rx="8" />
+        <rect x="275" y="110" width="135" height="143" rx="8" />
+        <path d="M37 116h119m-119 30h119m-119 30h119m119-36h135m-135 30h135m-135 30h135" />
+        <path d="M62 101h55m178 53h86m-86 30h67m-86 30h78" stroke-width="6" />
+        <rect x="188" y="102" width="46" height="34" rx="5" fill={accent} />
+      </g>
+    ) : theme === "design" ? (
+      <g>
+        <rect x="36" y="77" width="248" height="174" rx="9" fill={paper} />
+        <rect x="52" y="95" width="216" height="35" rx="4" fill={accent} />
+        <rect x="52" y="143" width="96" height="91" rx="4" fill="#fff" />
+        <rect x="157" y="143" width="111" height="91" rx="4" fill="#fff" />
+        <path d="M66 164h68m-68 16h42m104-16h20m-22 16h48" />
+        <rect x="314" y="91" width="92" height="164" rx="12" fill={ink} />
+        <rect x="323" y="105" width="74" height="130" rx="5" fill="#fff" />
+        <path d="M334 122h49m-49 19h36m-36 20h49m-49 20h34" />
+        <circle cx="360" cy="244" r="4" fill={accent} />
+      </g>
+    ) : theme === "web" ? (
+      <g>
+        <rect x="35" y="77" width="180" height="180" rx="7" fill={ink} />
+        <g stroke={paper} stroke-width="5">
+          <path d="M55 107h87m-87 22h48m-48 22h125m-110 26h85m-100 22h60m-60 22h94" />
+        </g>
+        <rect x="235" y="77" width="175" height="180" rx="7" fill={paper} />
+        <rect x="248" y="90" width="149" height="38" rx="5" fill={accent} />
+        <rect x="248" y="141" width="68" height="102" rx="5" fill="#fff" />
+        <rect x="329" y="141" width="68" height="102" rx="5" fill="#fff" />
+        <path d="M259 154h45m-45 14h36m36 15h37" />
+      </g>
+    ) : (
+      <g>
+        <rect x="31" y="85" width="167" height="156" rx="10" fill={paper} />
+        <path d="M63 118h102m-102 31h102m-102 31h102m-102 31h102" />
+        <path d="M198 165h35" stroke-dasharray="7 7" />
+        <path
+          d="M306 78l87 37v59c0 32-16 54-87 89-71-35-87-57-87-89v-59z"
+          fill={accent}
+        />
+        <path d="M274 164l23 23 44-51" fill="none" stroke-width="9" />
+      </g>
+    )}
+  </g>
+  <g fill={ink} opacity=".85">
+    <rect x="130" y="410" width="138" height="5" rx="2" />
+    <rect x="279" y="410" width="41" height="5" rx="2" />
+    <rect x="130" y="426" width="89" height="4" rx="2" opacity=".45" />
+  </g>
+</svg>
+<style>
+  .demo-course-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 10rem;
+    object-fit: cover;
+  }
+</style>

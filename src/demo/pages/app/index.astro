@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { DemoDashboard } from "@/demo/DemoDashboard";
+---
+
+<BaseLayout
+  title="SkillBase · Panel de demostración"
+  noindex
+  showToasts={false}
+>
+  <DemoDashboard client:only="react" />
+  <noscript>
+    Activa JavaScript para explorar el panel interactivo de demostración.
+  </noscript>
+</BaseLayout>

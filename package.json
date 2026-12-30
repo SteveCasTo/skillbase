@@ -9,7 +9,7 @@
   },
   "scripts": {
     "setup": "bun scripts/setup.ts",
-    "dev": "bun scripts/dev.ts",
+    "dev": "astro dev",
     "start": "bun run dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -19,7 +19,7 @@
     "format:check": "prettier --check .",
     "typecheck": "astro check",
     "check": "bun run lint && bun run format:check && bun run typecheck",
-    "test": "bun run test:unit",
+    "test": "bun run build && bun run test:demo",
     "test:unit": "bun test tests/unit",
     "test:integration": "bun scripts/run-integration.ts",
     "test:integration:renew-demo": "bun scripts/test-renew-demo.ts",
@@ -41,9 +41,11 @@
     "db:cleanup:legacy-test": "bun scripts/cleanup-legacy-test-fixtures.ts",
     "user:preprovision": "bun scripts/preprovision-user.ts",
     "db:studio": "drizzle-kit studio",
-    "validate": "bun run check && bun run test:all && bun run build",
+    "validate": "bun run lint:demo && bun run typecheck && bun run test",
     "vercel:link": "vercel link",
-    "vercel:pull": "vercel pull"
+    "vercel:pull": "vercel pull",
+    "test:demo": "playwright test --config=playwright.demo.config.ts",
+    "lint:demo": "eslint src/demo src/components/landing/CourseArtwork.astro src/components/public-courses/CourseArtworkFallback.astro src/components/public-courses/CoursePoster.astro src/layouts/BaseLayout.astro playwright.demo.config.ts scripts/serve-static-demo.ts tests/demo"
   },
   "dependencies": {
     "@astrojs/react": "6.0.5",

@@ -1,0 +1,152 @@
+---
+import CourseShell from "@/components/public-courses/CourseShell.astro";
+import {
+  availabilityLabels,
+  levelLabels,
+} from "@/components/landing/course-presentation";
+import {
+  civilDate,
+  registrationWindow,
+  type DisplayCourse,
+} from "@/components/public-courses/course-details";
+import { parseCourseMarkdown } from "@/components/public-courses/course-markdown";
+import MarkdownNode from "@/components/public-courses/MarkdownNode.astro";
+import CourseArtworkFallback from "@/components/public-courses/CourseArtworkFallback.astro";
+import { demoCourses } from "@/demo/data";
+export function getStaticPaths() {
+  return demoCourses.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+const { course } = Astro.props as { course: DisplayCourse };
+const title = `${course.name} | SkillBase · Demo`;
+const registrationDates = course ? registrationWindow(course) : null;
+---
+
+<CourseShell
+  {title}
+  description={
+    course?.description ??
+    "Consulta los cursos publicados de formación continua de Informática y Sistemas, FCyT · UMSS."
+  }
+  noindex
+>
+  <div class="detail-wrap">
+    <>
+      <header class="detail-hero">
+        <div class="detail-heading">
+          <p class="course-status">
+            {availabilityLabels[course.registrationAvailability].replace(
+              "Preinscripción",
+              "Preinscripción presencial",
+            )}
+          </p>
+          <h1>{course.name}</h1>
+          <p class="detail-description">{course.description}</p>
+          <a class="interest-anchor" href="#interes">
+            Probar registro de interés (demo)
+          </a>
+        </div>
+        <div class="detail-art has-photo" aria-hidden="true">
+          <CourseArtworkFallback name={course.name} />
+        </div>
+      </header>
+      <div class="detail-body">
+        <div class="detail-main">
+          {course.contentMarkdown?.trim() && (
+            <section aria-labelledby="content-title" class="detail-section">
+              <h2 id="content-title">Sobre el curso</h2>
+              <div class="course-markdown">
+                {parseCourseMarkdown(course.contentMarkdown).map((node) => (
+                  <MarkdownNode node={node} />
+                ))}
+              </div>
+            </section>
+          )}
+          <section aria-labelledby="conditions-title" class="detail-section">
+            <h2 id="conditions-title">Condiciones</h2>
+            <p class="content-paragraph">{course.conditions}</p>
+          </section>
+        </div>
+        <aside class="detail-aside" aria-label="Información del curso">
+          <dl>
+            <div>
+              <dt>Inicio</dt>
+              <dd>{civilDate(course.startsAt)}</dd>
+            </div>
+            <div>
+              <dt>Finalización</dt>
+              <dd>{civilDate(course.endsAt)}</dd>
+            </div>
+            <div>
+              <dt>Nivel</dt>
+              <dd>{levelLabels[course.level]}</dd>
+            </div>
+            <div>
+              <dt>Duración</dt>
+              <dd>{course.totalHours} horas</dd>
+            </div>
+            {course.instructorName?.trim() && (
+              <div>
+                <dt>Instructor</dt>
+                <dd>{course.instructorName}</dd>
+              </div>
+            )}
+            {registrationDates && (
+              <div class="registration-window">
+                <dt>Ventana de preinscripción</dt>
+                <dd>
+                  <span>
+                    <span>Abre</span>
+                    <strong>{registrationDates.opens}</strong>
+                  </span>
+                  <span>
+                    <span>Cierra</span>
+                    <strong>{registrationDates.closes}</strong>
+                  </span>
+                </dd>
+              </div>
+            )}
+          </dl>
+          <section aria-labelledby="prices-title" class="prices">
+            <h2 id="prices-title">Precios</h2>
+            <dl>
+              {course.prices.map((price) => (
+                <div>
+                  <dt>
+                    {price.participantType === "STUDENT"
+                      ? "Estudiantes"
+                      : "Personas externas"}
+                  </dt>
+                  <dd>Bs {price.amount}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>Importes en bolivianos (BOB).</p>
+          </section>
+        </aside>
+      </div>
+      <section id="interes" class="detail-section demo-interest">
+        <h2>¿Te interesa este curso?</h2>
+        <p>
+          Prueba el flujo con un registro ficticio. No se solicitan datos
+          personales ni se envía ninguna inscripción.
+        </p>
+        <button id="demo-register" type="button" class="demo-button">
+          Simular registro de interés
+        </button>
+        <p id="demo-register-result" role="status" hidden>
+          Registro de ejemplo creado. Esta acción no reserva plazas ni se envía
+          a la universidad.
+        </p>
+      </section>
+    </>
+  </div>
+</CourseShell>
+<script>
+  document.querySelector("#demo-register")?.addEventListener("click", () => {
+    const result = document.querySelector<HTMLElement>("#demo-register-result");
+    if (result) result.hidden = false;
+  });
+</script>

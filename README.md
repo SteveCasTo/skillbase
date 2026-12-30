@@ -1,3 +1,22 @@
+# SkillBase · Demo de portafolio
+
+Esta rama (`master`) publica una demostración estática e interactiva. No contiene datos reales en la salida, no inicia sesión con Google, no envía inscripciones ni verifica certificados oficiales. Los cambios simulados se guardan solo en el navegador y pueden restablecerse.
+
+La versión completa (Astro, Vercel, Supabase, Drizzle, pruebas y documentación original) se conserva en la rama [`fullstack`](https://github.com/SteveCasTo/skillbase/tree/fullstack). La documentación técnica histórica a continuación describe esa implementación.
+
+## Ejecutar la demo
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+bun run build
+bun run test:demo
+```
+
+No requiere variables de entorno, Supabase ni Docker. El flujo automático de CI de `master` comprueba la compilación y la demo antes de desplegar el output estático en Vercel.
+
+---
+
 <div align="center">
   <img src="assets/branding/skillbase-horizontal.png" alt="SkillBase Logo" width="460" />
   <p><strong>Plataforma web para la gestión integral de cursos de formación continua, asistencia, evaluaciones y certificación pública verificable.</strong></p>
