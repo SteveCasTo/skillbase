@@ -1,4 +1,4 @@
-name: CI · Static demo
+name: CI
 on:
   push:
     branches: [master]
@@ -9,6 +9,7 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
@@ -16,13 +17,23 @@ jobs:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
-      - run: bunx eslint src/demo src/components/landing/CourseArtwork.astro src/components/public-courses/CourseArtworkFallback.astro src/components/public-courses/CoursePoster.astro src/layouts/BaseLayout.astro playwright.demo.config.ts scripts/serve-static-demo.ts tests/demo
+      - run: bun run lint:demo
+      - run: bun run build
+  integration-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
       - run: bun run build
       - run: bunx playwright install --with-deps chromium
       - run: bun run test:demo
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: quality
+    needs: [quality, integration-e2e]
     runs-on: ubuntu-latest
     environment: production
     env:
